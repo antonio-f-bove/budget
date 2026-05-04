@@ -1,2 +1,2 @@
-# Run every day at 02:00 UTC
-0 2 * * * cd /data && ACTUAL_BUDGET_VERBOSE=${ACTUAL_BUDGET_VERBOSE:-0} actual-flow import >> /proc/1/fd/1 2>> /proc/1/fd/2
+# Run every day at 02:00 UTC. Wake Actual first, wait for cold start, then import.
+0 2 * * * sh -lc 'for i in 1 2 3 4 5; do curl -fsS https://actual-on-fly.fly.dev >/dev/null && break; sleep 5; done; sleep 10; cd /data && ACTUAL_BUDGET_VERBOSE=${ACTUAL_BUDGET_VERBOSE:-0} actual-flow import' >> /proc/1/fd/1 2>> /proc/1/fd/2
