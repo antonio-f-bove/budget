@@ -1,0 +1,2 @@
+# Run every day at 02:00 UTC
+0 2 * * * cd /data && ACTUAL_BUDGET_VERBOSE=${ACTUAL_BUDGET_VERBOSE:-0} actual-flow import >> /proc/1/fd/1 2>> /proc/1/fd/2

@@ -1,0 +1,21 @@
+app = 'actual-on-fly-cron'
+primary_region = 'ams'
+
+# [build]
+#   dockerfile = 'actual-flow-cron/Dockerfile'
+
+[env]
+  ACTUAL_BUDGET_VERBOSE = '0'
+
+[processes]
+  cron = 'supercronic /app/crontab'
+
+[[mounts]]
+  source = 'actual_flow_cron_data'
+  destination = '/data'
+  processes = ['cron']
+
+[[vm]]
+  memory = '256mb'
+  cpus = 1
+  memory_mb = 256
